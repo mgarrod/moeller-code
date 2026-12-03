@@ -30,8 +30,8 @@ Running it twice is safe: if DATE-NIN already exists it is used as the original.
 
 Usage
 -----
-  python3 fix_fits_times.py FRAMES_DIR_OR_FILES... --offsets ntp_offsets.csv --outdir fixed
-  python3 fix_fits_times.py frames/ --offsets ntp_offsets.csv --outdir fixed --report report.csv
+  python fix_fits_times.py FRAMES_DIR_OR_FILES... --offsets ntp_offsets.csv --outdir C:\Users\CAS\Documents\N.I.N.A\2026-12-01\SNAPSHOT\fixed
+  python fix_fits_times.py frames/ --offsets ntp_offsets.csv --outdir C:\Users\CAS\Documents\N.I.N.A\2026-12-01\SNAPSHOT\fixed --report report.csv
 """
 import argparse
 import csv
