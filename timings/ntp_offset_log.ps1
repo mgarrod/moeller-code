@@ -1,9 +1,9 @@
 # ntp_offset_log.ps1 -- run in PowerShell on the NINA PC while you observe (untested)
-# Appends one row per minute to C:\Users\CAS\moeller-code\timings\ntp_offsets.csv
+# Appends one row per minute to C:\Users\CAS\moeller-code\timings\offet-logs\ntp_offsets.csv
 # Columns: utc, remote, stratum, reach, delay_ms, offset_ms, jitter_ms
 # offset_ms = time server (the Pi) minus this PC. Positive = PC is behind.
 # A row with remote "none" means ntpd had no selected server at that moment.
-$out = "C:\Users\CAS\moeller-code\timings\ntp_offsets.csv"
+$out = "C:\Users\CAS\moeller-code\timings\offet-logs\ntp_offsets.csv"
 New-Item -ItemType Directory -Force -Path (Split-Path $out) | Out-Null
 if (-not (Test-Path $out)) { "utc,remote,stratum,reach,delay_ms,offset_ms,jitter_ms" | Out-File $out -Encoding ascii }
 while ($true) {
