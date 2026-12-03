@@ -30,9 +30,9 @@ You need **three types** of calibration frames. Take all of them in one session,
 
 | Type | Folder | Script minimum | Recommended | How to take them |
 |---|---|---|---|---|
-| **Bias** | `BIAS/` | 2 | 20–50 | Shortest possible exposure, shutter closed / camera capped |
+| **Bias** | `bias/` | 2 | 20–50 | Shortest possible exposure, shutter closed / camera capped |
 | **Flats** | `flats/` | 2 (one pair at the same exposure) | 10–16 (pairs at 5–8 light levels) | Even illumination, ~10–70 % of full scale, never saturated |
-| **Darks** | `DARK/` | 1 (2 for an error bar) | 5–10 | Shutter closed, cooled and stabilised, long exposure |
+| **Darks** | `dark/` | 1 (2 for an error bar) | 5–10 | Shutter closed, cooled and stabilised, long exposure |
 
 ### Bias
 - Read noise comes from consecutive pairs (1–2, 3–4, …), so more frames give a steadier median.
@@ -58,12 +58,12 @@ Point the script at a folder containing three subfolders:
 
 ```
 2026-10-28/
-├── BIAS/    *.fits
+├── bias/    *.fits
 ├── flats/   *.fits
-└── DARK/    *.fits
+└── dark/    *.fits
 ```
 
-- Folder names are case-insensitive, and a trailing "s" is optional (`flat`, `Flats`, `DARK`, `darks` all work). Note that `biases` is **not** recognised; use `bias` or `BIAS`.
+- Folder names are case-insensitive, and a trailing "s" is optional (`flat`, `flats`, `dark`, `darks`, `bias` all work, as do uppercase versions). Note that `biases` is **not** recognised; use `bias`.
 - Accepted extensions: `.fits`, `.fit`, `.fts` (any case).
 - 3-D FITS cubes are split into individual frames.
 - Every frame in all three folders must have the same image size.
@@ -78,7 +78,7 @@ python ccd_characterize.py [FOLDER] [--box N] [--bin BX BY] [--saturation ADU] [
 
 | Option | Default | Meaning |
 |---|---|---|
-| `FOLDER` | `C:\Users\mgarr\Downloads\calibration\2026-10-28` | Folder holding `BIAS/`, `flats/`, `DARK/` |
+| `FOLDER` | `C:\Users\mgarr\Downloads\calibration\2026-10-28` | Folder holding `bias/`, `flats/`, `dark/` |
 | `--box N` | 400 | Side of the central square (pixels) used for statistics |
 | `--bin BX BY` | from header, else 1 1 | Binning, if not written in the FITS headers |
 | `--saturation ADU` | from `BITPIX` (65535 for 16-bit) | ADC saturation level, e.g. `16383` for a 14-bit camera |
