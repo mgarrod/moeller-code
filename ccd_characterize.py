@@ -185,7 +185,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("base", nargs="?", default=DEFAULT_BASE,
-                    help="folder containing flats/, BIAS/, DARK/")
+                    help="folder containing bias/, flats/, dark/")
     ap.add_argument("--box", type=int, default=400,
                     help="side of central analysis box in pixels (default 400)")
     ap.add_argument("--bin", type=int, nargs=2, metavar=("BX", "BY"),
