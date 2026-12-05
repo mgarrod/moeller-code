@@ -22,7 +22,7 @@ Header written (to a COPY of each file; originals are never touched)
   DATE-END  corrected end of full-open    MJD-OBS   updated only if already present
   TIMESYS   'UTC'      TIMEUNIT 's'
   TIMRDER   random timing error, s   (NTP jitter + latency scatter, in quadrature; scope SD 8.4 ms, n=5)
-  TIMSYER   systematic timing error, s (default 0.030: possible asymmetry of the shutter ramps)
+  TIMSYER   systematic timing error, s (default 0.010: possible asymmetry of the shutter ramps)
   TIMOFFMS  clock offset applied, ms      TIMLATMS  DATE-OBS -> FIRE latency applied, ms
   TIMQUAL   OK | GAP (nearest log rows too far apart) | NOLOG (no usable log row)
 
@@ -30,8 +30,8 @@ Running it twice is safe: if DATE-NIN already exists it is used as the original.
 
 Usage
 -----
-  python fix_fits_times.py FRAMES_DIR_OR_FILES... --offsets ntp_offsets.csv --outdir C:\\Users\\CAS\Documents\\N.I.N.A\\2026-12-01\\SNAPSHOT\\fixed
-  python fix_fits_times.py frames/ --offsets ntp_offsets.csv --outdir C:\\Users\\CAS\\Documents\\N.I.N.A\\2026-12-01\\SNAPSHOT\\fixed --report report.csv
+  python fix_fits_times.py FRAMES_DIR_OR_FILES... --offsets ntp_offsets.csv --outdir C:\\Users\\CAS\Documents\\N.I.N.A\\2026-12-01\\SNAPSHOT\\timing-corrected
+  python fix_fits_times.py frames/ --offsets ntp_offsets.csv --outdir C:\\Users\\CAS\\Documents\\N.I.N.A\\2026-12-01\\SNAPSHOT\\timing-corrected --report report.csv
 """
 import argparse
 import csv
@@ -137,8 +137,8 @@ def main():
     ap.add_argument("--latency-scatter-ms", type=float, default=10.0,
                     help="random scatter (1 sigma) of that latency, ms. Measured SD was 8.4 ms from 5 frames; "
                          "default 10 rounds up because 5 frames is a small sample")
-    ap.add_argument("--sys-err-ms", type=float, default=30.0,
-                    help="systematic timing error to record in TIMSYER, ms (default 30)")
+    ap.add_argument("--sys-err-ms", type=float, default=10.0,
+                    help="systematic timing error to record in TIMSYER, ms (default 10)")
     ap.add_argument("--max-gap-s", type=float, default=180.0,
                     help="largest allowed gap between log rows around a frame, s (default 180)")
     ap.add_argument("--report", help="write a CSV report of every frame")
